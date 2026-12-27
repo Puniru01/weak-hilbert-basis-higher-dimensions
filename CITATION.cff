@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the preprint version you consulted."
+title: "The weak Hilbert basis conjecture in dimension five"
+authors:
+  - name: "Puniru"
+version: "1.0"
+date-released: 2026-12-27
+url: "https://github.com/Puniru01/weak-hilbert-basis-higher-dimensions"
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "Puniru"
+  title: "The weak Hilbert basis conjecture in dimension five"
+  year: 2026
+  url: "https://github.com/Puniru01/weak-hilbert-basis-higher-dimensions/blob/v1.0/papers/dimension-five/paper.pdf"
+  notes: "Research preprint, version 1.0."

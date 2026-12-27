@@ -1,0 +1,43 @@
+{
+  "title": "The weak Hilbert basis conjecture in dimension five",
+  "author": "Puniru",
+  "version": "1.0",
+  "date": "2026-12-27",
+  "origin": "Weak Hilbert basis project, rounds 1 and 2",
+  "archived_project_sha256": "a3591e526ee0c18b1bda1bcc292083188a41b25bbfa0a1cff5c29f260fc797e6",
+  "theorem_map": {
+    "Theorem 1": "Sections 1-5 and Appendix A, using the earlier preprint on dimensions three and four (v1.0, Theorem 1 and Lemma 2)",
+    "Theorem 2": "Sections 2-5, especially 5.2-5.4",
+    "Proposition 3": "Appendix A",
+    "Lemma 4": "Section 2"
+  },
+  "internal_sources_sha256": {
+    "H5-01": "9d3eb62a36ddbaa7cf48ab915f9bac7d536abadc4946fdab42ba90d5c5ea0e47",
+    "H5-02": "4fc7165ba04d0eba76bb1c2c488700ce9e0df92e3f034a06314c552da99ae7bc",
+    "H5-03": "99274d4bbb4bff8b1fa588490b538e393225b2a60d7a8ef47b540f7ce9c7771a",
+    "H5-04": "d6ff3cfd1a2e309b66efd214973ce4fb1256bc291d06083717d0bf3f141d79d5",
+    "H5-05": "0d1318241c1c8ee44f698841ec5491374fb90519b7da091a38bfbfac35148cbe",
+    "H5-06": "4f3ec91502731ed722b63b60c75c153584f74faf58e3764e11df4b6f9798c337",
+    "H5-07": "833947f5a16d0a72ade9992e89d6d809018a5fa1adfcb9d552143cb88d1615ad",
+    "H5-08": "f9d32ba11893cc9ab153b721df3041036c5c40e20f7ab4618da0d0d947709212",
+    "H5-09": "f1f3c47146017896b55befb5783b041b2e239a46067951f11a0e3d9842754eef",
+    "H5-10": "4fcd48ad3ed493fe378d83831764fc9c24e9efefc5192402046466660eb5e160",
+    "H5-11": "ba6ccefcebf56c7ffb010ae595bbc317e369f3c1a628b489e5b4f02c9ccf0971",
+    "H5-12": "c4576b15bc8cc2bc50eca67b64bc34dd9d2477aec8254f8c7692d2634d19e4fc",
+    "H5-13": "1dd09d45ba9354f65ba5fc64a84c9d0914b8eb7e9e6b07b0177c984c0346543e",
+    "H5-14": "81b55e60127b26e0a3583051198aebbbdec016d41b35a3e7ddd7636715d54a6f"
+  },
+  "published_files_sha256": {
+    "README.md": "3d81603f8725cc963da8f3ed84c471b943e85c4fee4306a39693396311923fc2",
+    "verification/README.md": "a04df9b03b9df6d35f01c039e7cba45efe8a1f7f6b06e6bd0c8f420463b5a145",
+    "papers/dimension-five/paper.tex": "95e06d3d6cecb163e3619de9d547c3a35d321167e20555cfbf4b3d66a689e94f",
+    "papers/dimension-five/paper.pdf": "0cd5f964e1f17d1fbfc275b29fde29d7dd9fcb6781ed8141dbbe194e497a3369",
+    "CITATION.cff": "5315f7987013909e2565d5012a3f2a4d2b18997a84fe5a6f1cadc1fd9baecfcd",
+    "CITATIONS.md": "fdefc9424d8555ed559f6a4315706c875f6fd4328f2944ebc2d1c58ae2d0ed2e",
+    "CHANGELOG.md": "1738eb3f74be623bd4c14a3794b2f7e600f02abade72b22ea6a4e63a498b59d1",
+    ".gitignore": "ddef9811c48480c171406672e9364b88356f25b179bd5ab6f67c46d7e8d0d745",
+    ".gitattributes": "cdec03a1d86e482e4c6a8a4a2f7e0c80fb215152cadb94b67505684aaa47b252",
+    "checks/check_E5.py": "4fcd48ad3ed493fe378d83831764fc9c24e9efefc5192402046466660eb5e160",
+    "verification/example-output.txt": "964b55a8a4ef12b1ed4b7b3b51361ee5a742f80a605b0adc2985cd31665a0d83"
+  }
+}

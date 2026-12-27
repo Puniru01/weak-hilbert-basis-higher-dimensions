@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.pdf binary
+checks/check_E5.py -text

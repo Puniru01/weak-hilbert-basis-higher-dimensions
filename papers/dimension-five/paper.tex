@@ -1,0 +1,999 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=30mm,top=29mm,bottom=30mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{17,59,99}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Puniru}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\Delta}
+\DeclareMathOperator{\conv}{conv}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\author{Puniru}
+\date{27 December 2026 \quad\textperiodcentered\quad Version 1.0}
+\newcommand{\la}{\lambda}
+\newcommand{\one}{\mathbf1}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\tr}{tr}
+\hypersetup{pdftitle={The weak Hilbert basis conjecture in dimension five}}
+\title{The weak Hilbert basis conjecture\\in dimension five}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound every linear functional on the Hilbert basis of a cone in
+dimension five by a maximum of determinants containing the testing row.
+There is no restriction on the number of integral inequalities. The proof
+uses a three-dimensional determinant estimate with simultaneous constraints
+on lattice vectors and lattice planes. We also classify nonintegral tests
+giving normalized equality when all inequalities are strict at the atom.
+Every such example contains a nine-row system arising from integer
+$3\times3$ tables with equal line sums.
+\end{abstract}
+
+\section{The determinant inequality}
+Let $U$ be an integer matrix of rank $d$ with $d$ columns and rows
+$u_i$. An \emph{atom} is a nonzero integer point $h$ of
+$C_U=\{x:Ux\ge0\}$ that cannot be written as the sum of two nonzero
+integer points of $C_U$. These are the Hilbert basis elements.
+Equivalently the only integer points in the box $0\le Uz\le Uh$
+are $0,h$. We call $d_i=u_i h$ the capacity of row $i$. Set
+\[
+ M_U(c)=\max_{|I|=d-1}\left|\det\binom{c}{U_I}\right|
+\]
+for real rows $c$, where $U_I$ consists of the rows indexed by $I$.
+Write $\D(B)$ for the largest absolute minor using all columns of $B$.
+The empty determinant is one.
+
+\begin{theorem}\label{W}
+If $d=5$, every atom satisfies $|ch|\le M_U(c)$ for every real row $c$.
+\end{theorem}
+
+Redundant rows, lower-dimensional cones and nonsaturated column lattices
+are allowed. The identity matrix with a coordinate atom and the corresponding
+coordinate test gives equality. By separation the theorem puts each atom
+in the convex hull of the columns $\pm r_I$ defined by
+$cr_I=\det\binom c{U_I}$.
+
+Henk, Kuhlmann and Weismantel~\cite[Theorem~1.1 and p.~12]{HKW}
+record special cases including at most $d+1$ rows and formulate the
+weak Hilbert basis conjecture for integral tests nonnegative on $C_U$.
+Their bound is $\max(\D(U),M_U(c))$. For all matrices in a fixed
+dimension their conjecture implies the formulation above. For an
+integer test choose its sign so $ch\ge0$, then append it to $U$.
+The cone shrinks and $h$ remains an atom. Test by $kc$ for positive
+integers $k$, divide by $k$ and pass to the limit. Minors containing
+both copies of the test vanish. Homogeneity and continuity suffice
+for real tests. This argument changes the matrix.
+Kuhlmann and Xu~\cite[p.~4 and Appendix~A]{KX} disprove the stronger
+conformal assertion. The cofactor columns used here can lie outside
+the cone.
+
+We use the determinant inequality in dimensions three and four
+from~\cite[Theorem~1]{P}. In dimension one it follows from primitivity.
+In dimension two, for a putative strict violation normalize $ch=1$
+and use $h$ as last basis column. Write $c=(x,1)$ and $u_i=(a_i,d_i)$.
+Then $|a_i-d_ix|<1$. Choosing $s\in\Z$ with $x+s\in[0,1)$
+gives $0\le a_i+d_i s\le d_i$ by integrality, a contradiction.
+
+\begin{theorem}\label{E}
+Suppose $Uh>0$ and $ch=M_U(c)=1$ for an atom $h$.
+In dimensions at most four, $c$ is integral. In dimension five,
+if $c$ is nonintegral, nine rows can be chosen which, up to row order
+and an integral unimodular change of variables, are the first nine
+rows below, with the indicated atom and test:
+\begin{equation}\label{example}
+ U_{10}=\begin{pmatrix}
+ 1&0&0&0&0\\
+ 0&1&0&0&0\\
+ -1&-1&0&0&1\\
+ 0&0&1&0&0\\
+ -1&1&1&3&0\\
+ 1&-1&-2&-3&1\\
+ -1&0&-1&0&1\\
+ 1&-2&-1&-3&1\\
+ 0&2&2&3&-1\\ \hline
+ 0&1&0&1&0
+ \end{pmatrix},\quad
+ h=\begin{pmatrix}1\\1\\1\\0\\3\end{pmatrix},\quad
+ c=\tfrac13 e_5^\top .
+\end{equation}
+Conversely these nine rows give equality, as does any extension by
+positive-capacity rows preserving $M_U(c)\le1$, including $U_{10}$.
+In particular $3c$ is primitive in the nonintegral case. The nine-row
+example has column lattice index three in its saturation, while
+$U_{10}$ is saturated.
+\end{theorem}
+
+Deleting a row $g$ from a minimal counterexample makes the box
+admit a new integer point. We show that one can cross the
+deleted constraint by just one unit. The resulting two summands of
+$h$ leave three free coordinates. Controlling both lines and planes
+in these coordinates forces a small test value on one summand. We
+then split twice the atom into three blocks and reduce the violations
+of the remaining constraints. The same descent works at equality
+except when every capacity is one. There the equality case of a
+planar determinant estimate gives the table in \eqref{example}.
+
+\section{Short directions and simultaneous rounding}
+For a full column rank real matrix $B$ with $n\ge1$ columns put
+$\la(B)=\min_{0\ne z\in\Z^n}\|Bz\|_\infty$. The proof of the following
+estimates in Appendix~\ref{geom} is independent of the arguments about atoms.
+
+\begin{proposition}\label{short}
+For $n=1,2,3$ we have $\la(B)^n\le L_n\D(B)$, where
+$L_1=1$, $L_2=4/3$, $L_3=2$. Put $L_0=1$.
+For $n=2$, if $\la(B)\ge1$ and $\D(B)\le3/4$, the convex hull
+of the rows and their negatives, in suitable unimodular coordinates, is
+\begin{equation}\label{hex}
+ H=\conv\{\pm(1,1/2),\ \pm(1/2,1),\ \pm(1/2,-1/2)\}.
+\end{equation}
+For $n=3$, if $\la(B)\ge1$ and $\D(BZ)\ge1$ for every rank two
+$Z\in\Z^{3\times2}$, then $\D(B)\ge151/250$.
+\end{proposition}
+
+\begin{lemma}\label{round}
+Let $P,Q$ be real plane rows taking noninteger values on all nonzero
+integer columns. Suppose $B_j=a_j-p_jP-q_jQ$ with $a_j$ integral
+and $p_j,q_j$ nonnegative integers. If $B$ spans the plane and
+$\D(B)<1$, some $0\ne z\in\Z^2$ satisfies, for every $j$,
+\[
+   0\le B_jz+p_j\{Pz\}+q_j\{Qz\}\le p_j+q_j ,
+\]
+where braces denote fractional parts.
+\end{lemma}
+\begin{proof}
+All tested values are integers. If $\la(B)<1$, a minimizing
+direction suffices. Otherwise the planar frame lemma
+\cite[Lemma~2]{P} gives three integer columns $z_i$ summing to
+zero, any two a lattice basis. Whenever a signed row takes a value
+at most $-1$ on one, its other two values belong to $(0,1)$.
+
+Each triple of fractional parts sums to one or two. Complement a
+triple if necessary to obtain two strictly positive probability
+vectors $T,E$. Each row has a cost $L$ which is a nonnegative
+integer combination of $T,1-T,E,1-E$, with coefficient sum $d=p_j+q_j$.
+If all directions fail, choose a failing row for each $i$. For an
+upper violation replace the integer by $d$ minus itself, negating
+the row and complementing its cost. The selected signed row for $i$
+now takes values $-1-v_i$ at $i$ and $q_{il}$ at $l\ne i$. For its
+own cost $L$ we have
+\[
+ v_i\ge L_i,\quad 0<q_{il}<1,\quad q_{il}\equiv-L_l\pmod1,\quad
+ \sum_{l\ne i}q_{il}=1+v_i .
+\]
+The minor in directions $i,l$ gives
+\begin{equation}\label{cross}
+ q_{il}q_{li}>v_i+v_l+v_iv_l.
+\end{equation}
+Using $q_{il}q_{li}\le(q_{il}+q_{li})/2$ and summing over pairs
+gives $\sum v_i<1$.
+
+Say row $i$ admits $F=T$ or $E$ if for some $u\ge1$,
+$v_i\ge uF_i$ and $q_{il}\le u(1-F_l)$ for both $l\ne i$.
+Two rows $i,j$ cannot admit the same $F$. For the remaining index
+$l$, \eqref{cross} gives $q_{li}>(1+v_l)F_i/(1-F_l)$ and the
+corresponding bound for $q_{lj}$, contradicting their sum.
+
+Since $L_i<1$, no term and its complement both occur. An entirely
+complementary cost would have sum $2d$, impossible since the three
+tested integers have one negative entry and two entries at most $d$.
+A cost $aT$ admits $T$ by congruence. So does $aT+b(1-E)$ for
+$a,b\ge1$, since
+\[
+ q_{il}\le a(1-T_l)+bE_l,\qquad v_i\ge aT_i+b(1-E_i).
+\]
+Take $u=a+b(1-E_i)/T_i$, using $E_l\le1-E_i$ and $T_i\le1-T_l$.
+The same holds with $T,E$ exchanged. The only other cost is
+$aT+bE$ with $a,b\ge1$, which gives $v_i\ge\max(T_i,E_i)$.
+
+Since $\sum v_i<1$, one row must have $v_i<T_i$ and another
+$v_j<E_j$. They admit $E,T$ respectively, so the remaining row $l$
+has cost $aT+bE$. Put $S=1-T_i$ and $R=1-E_j$. The comparison
+at $j$ gives $q_{ij}>(1+v_i)T_j/S$, hence $q_{il}<(1+v_i)T_l/S$.
+Similarly $q_{jl}<(1+v_j)E_l/R$. Applying \eqref{cross} again gives
+$q_{li}>aS$ and $q_{lj}>bR$. Yet
+\[
+ q_{li}\equiv aS-bE_i,\qquad q_{lj}\equiv bR-aT_j\pmod1 .
+\]
+A number in $(0,1)$ is at most any nonnegative representative of
+its residue. Thus $aS<bE_i\le bR<aT_j\le aS$, a contradiction.
+\end{proof}
+
+\section{Deleting a constraint}
+We give the common reduction for strict violation and for equality.
+Throughout this section $2\le d\le5$ and we assume the determinant
+inequality in lower dimensions. We normalize $ch=1$ and put
+$M=M_U(c)\le1$. We shall only need cases with $Uh>0$.
+
+\subsection{If deletion lowers the rank}
+Let $g$ be a row with $D=gh$, and let $A$ consist of the other rows.
+Suppose $A$ loses rank. Use a primitive generator of its kernel as last
+coordinate column, oriented so that
+\[
+ A=(A',0),\quad g=(g',b),\quad c=(c',\gamma),\quad h=(h',t)^\top,
+ \qquad b>0.
+\]
+Here $h'\ne0$ since $A'h'>0$, so $b>D$ by applying the box test to
+the last unit vector. Expansion gives $|\gamma|\D(A')\le M$ and
+$M_{A'}(bc'-\gamma g')\le M$. Decompose $h'$ into $L$ atoms for $A'$.
+Such decompositions terminate by decrease of the sum of row values.
+The $g'$ values modulo $b$ of the nonempty proper prefixes must be
+distinct and belong to $\{D+1,\ldots,b-1\}$.
+Otherwise a nonempty proper segment can be lifted by a last integer
+coordinate into the original box. The lower-dimensional bound yields
+\[
+                  b-D\le b-\gamma D\le LM\le L\le b-D .
+\]
+Thus strict violation is impossible. Moreover $\gamma=M=1$,
+$\D(A')=1$ and every summand $x$ has $(bc'-g')x=1$.
+
+We show $g'x\equiv-1\bmod b$ for each summand. For $L=1$ this follows
+from $D=b-1$. Otherwise the prefix residues exhaust
+$-\{1,\ldots,L-1\}$. Swapping adjacent summands can change just one
+prefix, so all summands have a common residue $-u$. Multiplication by
+$u$ permutes $I=\{1,\ldots,l\}$ with $l=L-1\le b-2$, hence $u$ is a
+unit. For $l=1$ we are done. For $l\ge2$,
+\[
+ l-1=|I\cap(I+u)|=(l-u)_++(l-b+u)_+,\qquad 0<u<b.
+\]
+Thus $u=1$ or $b-1$, and the latter fails to preserve $I$.
+
+Every primitive extreme ray of $C_{A'}$ has row values zero or one,
+by taking cofactors of independent tight rows. Hence it lies in the
+box of $h'$ and occurs in some such decomposition. On each ray $x$
+we have $bc'x=1+g'x\equiv0\bmod b$. The rays generate the whole
+integer lattice as a group. Indeed, from any nonzero integer point
+of the cone one may subtract a primitive ray of its minimal face,
+remaining in the cone. Iteration ends at zero, and any integer vector
+is a difference of cone points by adding a large multiple of $h'$.
+Consequently $c'$ is integral. Deletion therefore retains rank in
+both cases of interest, $M<1$ or $c$ nonintegral.
+
+\subsection{The smallest positive gap}
+Assume now that $A$ retains rank and its box admits a point other
+than $0,h$. In each such complementary pair one point $v$ has $gv<0$.
+Minimize $a=-gv>0$ over these points. Write
+\[
+ w=h-v,\quad gw=D+a,\quad \alpha=cv,\quad W=cw=1-\alpha.
+\]
+Then $w$ is an atom of $U$. Each atom in a decomposition of $w$
+is in the $A$ box and cannot be $h$ since $Av$ is nonzero. It must
+therefore take value at least $D+a$ on $g$. We assume $W\le1$,
+as will follow from the choice of the atom in the strict case and
+from Theorem~\ref{W} in the equality case.
+
+The columns $v,w$ are independent by their opposite signs on $g$
+and nonnegative nonzero images under $A$. They extend to an integer
+basis. Otherwise a nonzero integer point in their half-open fundamental
+parallelogram would be in the $A$ box with $g$ value strictly between
+$-a$ and $D+a$. Such a point is neither $0$ nor $h$, contradicting
+minimality or indecomposability.
+
+In this basis with $v,w$ last, write the other rows as
+$(a_j,p_j,q_j)$ with $p_j,q_j\ge0$ and $p_j+q_j=d_j$.
+Use $c,g$ as pivots, with final block
+\[
+ \begin{pmatrix}\alpha&W\\-a&D+a\end{pmatrix},
+ \qquad K=a+D\alpha.
+\]
+Let $P,Q$ be the rows obtained by multiplying the first $d-2$
+columns of these two rows by the inverse block on the left.
+Elimination gives a full rank matrix
+\[
+          B_j=a_j-p_jP-q_jQ,\qquad K\D(B)\le M.
+\]
+Indeed, any maximal minor multiplied by $K$ is a test determinant
+up to sign. For $0\ne z\in\Z^{d-2}$ take last coordinates
+$-\lfloor Pz\rfloor,-\lfloor Qz\rfloor$. With
+$T=\{Pz\}, E=\{Qz\}$, the row values are
+\[
+ B_jz+p_jT+q_jE,\qquad -aT+(D+a)E \quad\text{on }g .
+\]
+The latter is strictly between $-a$ and $D+a$. Thus $\la(B)\ge1$
+when $d>2$, since smaller absolute evaluations would put all other
+integer values in their intervals.
+
+In fact $\D(BZ)\ge1$ for every rank two integer matrix $Z$ with
+$d-2$ rows. Otherwise vary the first $d-2$ entries of $c$ slightly,
+keeping $\D(BZ)<1$. Both $P,Q$ vary by nonzero scalar multiples
+of the perturbation, so outside countably many hyperplanes both
+$PZ,QZ$ are nonintegral on every nonzero integer column.
+Lemma~\ref{round} applied to $BZ$ gives the forbidden point by the
+same construction. The perturbation need not preserve $M\le1$.
+
+Consequently $a=1$. Indeed, in dimensions two through four
+$K\le L_{d-2}M\le4/3$ by Proposition~\ref{short}, and in dimension
+five $K\le250M/151$. In particular
+\begin{equation}\label{gap}
+             D\alpha\le99/151<2/3 .
+\end{equation}
+Choose $v$ maximizing $\alpha$ among all gap-one choices. The box is
+bounded since $A$ has full rank. The estimates apply to this choice too.
+
+\subsection{A row of maximal relative excess}
+We will also need the bound
+\begin{equation}\label{ratio}
+ 1+N(1-cY)\le250M/151
+\end{equation}
+in dimension five when $Y$ is a nonzero integer point of the cone,
+$cY<1$, some row $f$ satisfies $fh=N$, $fY=N+1$, and
+$u_jY-d_j\le d_j/N$ for every row.
+For each other row with $e_j=u_jY-d_j>0$, subtract $e_j f$ from
+that row. This preserves full rank and $h$ remains an atom, since
+the cone shrinks and the new capacities are nonnegative.
+Minors containing $f$ are unchanged. With $v=h-Y,w=Y$, the two
+values on each modified row are $0,d_j-e_j N$, and on every
+unmodified row other than $f$ both are nonnegative.
+They sum to the corresponding capacity. The columns are independent
+by the invertible pivot block of $c,f$. A nonzero point of their
+half-open parallelogram would lie in the modified box since its
+integral $f$ value lies in $(-1,N+1)$. Thus they extend to a basis.
+The preceding elimination with $a=1$ uses only minors containing
+$f$ and the exclusion of such box points. It proves \eqref{ratio},
+even if some modified capacities vanish.
+
+\section{Descent after the split}
+
+Take $g$ of maximum capacity $D$. We continue under the assumptions
+of the last section, with the maximizing choice of $v$. Suppose
+\begin{equation}\label{split}
+ h+v=x+y,\qquad 2h=x+y+w,\qquad cy\le(1+\alpha)/2,
+\end{equation}
+where $x,y$ are nonzero integer points of $C_U$.
+Neither is $h$ since $gx,gy\le D-1$. We first exclude $D\ge2$.
+
+\subsection{Rounding between two columns}
+Work either in the full lattice or in the kernel lattice of a nonzero
+row of $U$, of dimension $r\ge2$. In the latter case the test minors on
+the kernel are still bounded by $M$, by adjoining the row and expanding
+in a basis adapted to its primitive part.
+Let $Y,w$ be integer points of the cone in this lattice. If for a row $u$
+\[
+                  K=|WuY-(cY)uw|> L_{r-2},
+\]
+then, for $r\ge3$, there is a nonzero integer point $\eta$ with
+\begin{equation}\label{tri}
+ \begin{gathered}
+  0\le\theta,\phi<1,\qquad r_0=1-\theta-\phi\ge0,\\
+  c\eta=\theta cY+\phi W,\qquad u\eta=\theta uY+\phi uw,\\
+  |f\eta-\theta fY-\phi fw|\le (L_{r-2}/K)^{1/(r-2)}<1
+                    \qquad(f\text{ a row of } U).
+ \end{gathered}
+\end{equation}
+Thus $0\le f\eta\le\max(fY,fw)$ by integrality. When $r=2$,
+$K>1$ forces the pair to be nonunimodular. The same conclusion then
+holds with zero error.
+
+Indeed $K>0$ gives independence. If the pair does not extend to a
+basis, take a nonzero lattice point in the half-open parallelogram,
+taking its complement in $Y+w$ if the coefficient sum exceeds one.
+Otherwise, use $Y,w$ as the final basis columns and $c,u$ as pivots.
+In dimension two this would give $K\le M$. In higher dimensions the
+remaining matrix has maximum minor at most $M/K$. Apply
+Proposition~\ref{short} to choose a nonzero integer direction attaining
+the error bound. Use the fractional parts of the two pivot rows
+after inversion of their final block, as in the preceding section.
+If the sum exceeds one, negate the direction and take complementary
+fractions. The nonzero direction ensures that the point is nonzero.
+
+\subsection{Two restrictions on violations}
+Suppose $D\ge2$. By \eqref{gap},
+\[
+ W>2/3,\qquad D\ge3\ \Longrightarrow\ W>25/32,\qquad
+ D\ge4\ \Longrightarrow\ W>5/6.
+\]
+Write $p_j=u_jv$ on rows of $A$. Consider
+\[
+ \cS=\{0\ne Y\in\Z^d:0\le gY\le D+1,
+     \ 0\le u_jY\le d_j+p_j\ (u_j\in A),\ cY<W\}.
+\]
+Here and below $u_j\in A$ means a row of $A$. We have $y\in\cS$.
+Every $Y\in\cS$ exceeds some capacity of $A$. Otherwise $gY\le D$
+contradicts the original box condition, while $gY=D+1$ gives
+a better gap-one choice $h-Y$. At any offending row,
+\begin{equation}\label{pivot}
+ K=Wu_jY-(cY)u_jw
+ \ge (1+p_j)W+(W-cY)(d_j-p_j)\ge2W .
+\end{equation}
+Whenever \eqref{tri} applies, it gives another point of $\cS$ since
+$\theta cY+\phi W<W$. For each row $u_j$ of $A$, the excess $(u_jY-d_j)_+$ cannot increase.
+The chosen excess drops strictly, because $u_jw<u_jY$, $\theta<1$
+and the pivot is exact. Thus a sequence of such steps must end.
+For $d\le4$ we have $2W>4/3\ge L_{d-2}$, so this already excludes
+$D\ge2$.
+
+In dimension five every $Y\in\cS$ has an offending row with $p_j=1$.
+Indeed, otherwise all offending rows have $K\ge3W>2$ and descent
+can continue indefinitely without creating a new violation in $A$.
+
+We next show that if $A_0$ is a row of $A$ with $A_0w=0$, there is
+no nonzero integer $X$ with
+\begin{equation}\label{shared}
+ A_0X=0,\qquad 0\le gX\le D-1,\qquad
+ 0\le u_jX\le d_j+p_j\quad(u_j\in A).
+\end{equation}
+No member of $\cS$ vanishes on $A_0$, since in that four-dimensional
+kernel the threshold for descent is $4/3<2W$.
+If \eqref{shared} is feasible, minimize $cX$ and then maximize $gX$.
+The set is finite and $cX\ge W$. Use \eqref{tri} in this kernel with
+pivot $g$, since $(D+1)cX-WgX\ge2W$.
+Then $c\eta\le cX$, $g\eta<D+1$ and $\eta\ne h$ by $A_0h>0$.
+An old capacity must be exceeded, so for some $j$,
+\[
+ d_j<\theta u_jX+\phi u_jw\le d_j+(1-2\phi)p_j.
+\]
+Thus $\phi<1/2$ and $g\eta\le D-1+2\phi<D$.
+This gives \eqref{shared} again. Equality $c\eta=cX$ forces
+$\theta+\phi=1$ and $\phi>0$, hence $g\eta>gX$, also impossible.
+
+In particular $u_jy<2d_j$ on every row of $A$. Equality would
+force $p_j=d_j$ and $u_jx=u_jw=0$, contradicting \eqref{shared}
+with $X=x$.
+
+\subsection{Removing the last violations}
+If $Y\in\cS$, choose among its offending rows with $p_j=1$ one
+of smallest capacity $d_l$. If its $K$ exceeds two, apply \eqref{tri}.
+The integer drop on this row is
+\[
+                   (d_l+1)r_0+2\phi\ge1 .
+\]
+Every other such row has ideal drop $(d_j+1)r_0+2\phi\ge1$.
+The error is less than one, so all these violations disappear,
+contradicting the necessary presence of one of them.
+For $D\ge5$ take $Y=y$. We have $d_l\ge2$ since $u_ly<2d_l$.
+As $\alpha<1/7$, \eqref{pivot} gives
+$K\ge2(1-\alpha)+(1-3\alpha)/2>2$. This excludes $D\ge5$.
+
+For $2\le D\le4$, no $Y\in\cS$ with $cY\le2/3$ can satisfy
+\begin{equation}\label{half}
+                2(fY-fh)_+\le fh \qquad(f\text{ any row}).
+\end{equation}
+An offending row of capacity two would give \eqref{ratio} with
+$N=2$, impossible since $5/3>250/151$. If $D\le3$ all remaining
+violations have excess one and a smallest offending capacity again
+gives \eqref{ratio}. If $D=4$, all offending rows have capacity at
+least three. The row $l$ chosen above gives $K\ge4W-4/3>2$.
+
+Now $cy\le(1+\alpha)/2<2/3$. Hence $y$ fails \eqref{half} at
+some row of $A$, since $gy\le D-1$. Write $e_j=u_jy-d_j$.
+For each such failure $d_j/2<e_j<d_j$ and $e_j\le p_j\le d_j$.
+The possibilities are
+\[
+\begin{array}{c|cccc}
+ (d_j,e_j,p_j)&(3,2,2)&(3,2,3)&(4,3,3)&(4,3,4)\\
+ (p_j+e_j,d_j+e_j)&(4,5)&(5,5)&(6,7)&(7,7).
+\end{array}
+\]
+Choose a pivot of the first type present, with second line $(n,L)$.
+Then $K\ge nW>2$. Apply \eqref{tri} with $Y=y$.
+The pivot drop $k=n\phi+Lr_0$ is a positive integer.
+Because both entries in the second line are nondecreasing, every
+failure drops by at least one after rounding. This suffices for
+\eqref{half}, including on $g$ since $g\eta\le D+1$.
+
+Some offending row with $p_j=1$ persists, taking the value $d_j+1$
+on both $y,\eta$. Here $d_j\ge2$. Its ideal drop satisfies
+\[
+           2\phi+3r_0\le2\phi+(d_j+1)r_0\le(2/K)^{1/3}<1 .
+\]
+If $n=4,6$, then $2k/n\le2\phi+3r_0<1$, hence $k\le1,2$
+respectively. For $n=5$ we have $K\ge5W>125/32$, giving
+$2k/5<4/5$ and $k=1$. For $n=7$, $K>14/3$, giving
+$2k/7<6/7$ and $k\le2$. Thus $\phi\le1/3$ in every case and
+\[
+ c\eta\le(1-\phi)(1+\alpha)/2+\phi(1-\alpha)\le2/3 .
+\]
+This contradicts the exclusion of \eqref{half}. We have proved that
+\eqref{split} requires $D=1$.
+
+\section{Unit capacities and the two theorems}
+
+\subsection{Three blocks}
+Suppose $D=1$ and \eqref{split} holds. Denote the three blocks
+$x,y,w$ in any order by $x_1,x_2,x_3$, with matrix $X$ of these
+columns. Each is nonzero and different from $h$. Hence each exceeds
+one on some row $g_i$, and $g_i x_j=2\delta_{ij}$ by the sum $2h$.
+In particular $d\ge3$. We claim that
+\begin{equation}\label{multi}
+                    2|cx_i|\le L_{d-3} M .
+\end{equation}
+
+For $Xt$ integral, all $2t_i$ are integers. Reducing the coefficients
+modulo one gives a point in the box, hence either $0$ or $h$. Thus
+\[
+ \{t:Xt\in\Z^d\}=\Z^3+\tfrac12\one\Z .
+\]
+In particular $h,x_2,x_3$ extend to a lattice basis. Take $cx_1\ne0$
+and use $c,g_2,g_3$ as pivots on these last three basis columns.
+Their determinant has absolute value $2|cx_1|$, half the value on $X$.
+When $d=3$ this proves \eqref{multi}. Otherwise elimination gives a
+matrix $C$ with $2|cx_1|\D(C)\le M$ and $\la(C)\ge1$.
+Indeed a nonzero integer direction with absolute values below one
+would give an integer combination $\xi$ of the complementary basis
+columns and a real $t$ such that the three pivots vanish on $\xi-Xt$
+and $\|U(\xi-Xt)\|_\infty<1$. Here $2t_2,2t_3$ are integers.
+Add multiples of $h,x_2,x_3$ to $\xi$, adjusting $t$ to keep the
+difference fixed. First place $t_1$ in $[0,1/2)$ and then $t_2,t_3$
+in $\{0,1/2\}$. Since $0\le UXt\le Uh$, integrality puts $\xi$
+in the box, impossible by its complementary coordinates.
+Proposition~\ref{short} proves \eqref{multi}. Summing over $i$
+gives $4\le3 L_{d-3}M$, possible only for $d=5$, $M=1$, with
+each $cx_i=2/3$.
+
+\begin{proof}[Proof of Theorem~\ref{W}]
+Assume a strict violation in dimension five with as few rows as
+possible. Delete zero rows. Atoms are finite in number since their
+images under $U$ form an antichain in the nonnegative integer
+orthant (Dickson's lemma). Change the sign of the test if necessary
+and perturb it to be injective on the integer lattice, retaining a
+strict violation. Take an atom maximizing the test and rescale so that
+$ch=1>M$. No row vanishes on $h$, since restriction to its kernel
+and the four-dimensional theorem would give $1\le M$.
+
+Choose $g$ of largest capacity. By the deletion argument $A$ retains
+rank. Its box admits a nontrivial split by minimality of the row count.
+For each smallest gap, $w$ is an atom different from $h$, so $cw<1$.
+Choose the maximizing $v$ as above. Then $U(h+v)\ge0$ since $a=1$,
+and $c(h+v)=1+\alpha>1$. This forces the split \eqref{split}.
+Descent gives $D=1$ and \eqref{multi} contradicts $M<1$.
+\end{proof}
+
+\subsection{Equality and the choice of atom}
+We prove Theorem~\ref{E} by induction on dimension, the integral
+assertion being immediate in dimension one. Suppose $c$ is nonintegral.
+Among full rank row subsystems for which some atom has strictly
+positive capacities and test one, take a smallest one $V$. Within it
+choose such an atom $h_0$ of greatest total capacity.
+For now write $h=h_0$ and use $V$ as the defining matrix.
+Its test maximum is one by the determinant inequality.
+Deleting a largest-capacity row leaves full rank by nonintegrality
+of $c$, and the remaining box has a nontrivial split by minimality.
+The inequality gives $cw\le1$ for every smallest-gap choice.
+Thus $a=1$, and we again maximize $\alpha$.
+
+If $\alpha>0$, the inequality forces \eqref{split} as before.
+Assume $\alpha=0$. When $D=1$, $h+v$ lies on $g=0$, with all other
+capacities positive. If it were an atom, restriction to this kernel
+would give equality and hence integrality of the restricted test by
+induction. Since $gh=ch=1$, the test would be integral everywhere.
+
+When $D\ge2$, all capacities of $h+v$ are positive. We have
+$\sum_{u_j\in A}u_jv\ge1$ by full rank. If the sum is one, then
+$Vv=-e_g+e_j$ in row-index notation. Pass to the quotient lattice
+by $\Z v$, replacing $g,u_j$ by $g+u_j$ and keeping all other rows.
+The induced system has full rank, since the common kernel before
+quotienting is precisely $\R v$. The test descends since $cv=0$.
+Its minors have absolute value at most one by adjoining $g$ and
+expanding in a basis ending in $v$, replacing $g+u_j$ by $u_j$
+when present. The image of $h$ remains an atom. Indeed any integer
+box point downstairs lifts by shifting along $v$ to distribute the
+combined integer value between the two original capacity intervals.
+Induction makes $c$ integral, a contradiction. Hence the sum is at
+least two. The total capacity of $h+v$ is then strictly larger than
+that of $h$, at test one, so by the choice of $h$ it is decomposable.
+
+We now have \eqref{split} in all cases. The common descent and
+\eqref{multi} force dimension five, unit capacities and
+$cx_i=2/3$ for the three blocks. This proves the low-dimensional
+assertion and reduces the classification to a planar equality problem.
+
+\subsection{The nine necessary rows}
+Complete $h,x_2,x_3$ by two initial columns $Z$ to a lattice basis.
+Thus $|\det(Z,X)|=2$. Write
+\[
+ G_i=g_i Z,\qquad \tau=cZ-\tfrac13\sum_iG_i .
+\]
+Every row $f$ satisfies $fX=e_j^\top+e_k^\top$, allowing $j=k$.
+Call it a loop at $j$ when $j=k$, and an edge $jk$ otherwise. Set
+$B_f=fZ-(G_j+G_k)/2$, a half-integral row.
+Eliminating with $c$ and the two chosen loops other than $g_i$ gives
+\[
+ C^{(i)}_f=B_f-\tfrac32(\delta_{ij}+\delta_{ik})\tau .
+\]
+Indeed elimination with all three loops leaves residual test $\tau$,
+and $cx_i=2/3$. The pivot determinant in lattice coordinates is
+$4/3$, so $\D(C^{(i)})\le3/4$. The proof of \eqref{multi} gives
+$\la(C^{(i)})\ge1$. Each signed hull is therefore unimodularly
+equivalent to $H$ in \eqref{hex}.
+
+There is no nonzero integer point of $H$. Its three opposite pairs
+of vertices represent the three distinct nonzero half-integral
+classes modulo $\Z^2$. For a loop at $j$, choose $i\ne j$.
+Its projection $B_f$ is integral and hence zero, so it coincides
+with $g_j$. Minimality excludes duplicates. For fixed $i$, edges
+avoiding $i$ have just one residue class and can furnish at most
+one vertex pair. The loop $g_i$ can furnish at most one more.
+Some incident edge must therefore project to a vertex, so $3\tau$
+is integral. But $g_i$ projects to $-3\tau$, forcing $\tau=0$.
+We obtain
+\begin{equation}\label{average}
+                  c=(g_1+g_2+g_3)/3 .
+\end{equation}
+Choose coordinates with common signed hull $H$. Each of the three
+edge types must supply at least one vertex, and they have distinct
+residue classes.
+
+In fact both opposite vertices must occur as actual rows of each
+type. For a pair $\pm R$, take an integral $z$ exposing $R$ at height
+one, using $(1,0)^\top,(0,1)^\top,(1,-1)^\top$ or their negatives.
+Only $\pm R$ attain absolute value one. For a column $Zz+Xt$
+choose loop values $y_i=G_i z+2t_i\in\{0,1\}$. There are two
+complementary choices giving an integer column, according as the
+$t_i$ are all integral or all odd halves. The value on an edge is
+\[
+                  B_f z+(y_j+y_k)/2 .
+\]
+When $|B_f z|<1$ this is automatically zero or one by integrality.
+For the exceptional pair we have $y_j=y_k$ by integrality.
+If only $R$ occurs choose both zero, and if only $-R$ occurs choose
+both one. Either choice gives a forbidden box point since $z\ne0$.
+
+These nine rows already have full rank by the three loops and two
+independent projected edges. They force $z=0$ for any integer box
+point $Zz+Xt$, since $|2Rz|\le1$ for all three pairs and
+$\max_R|Rz|\ge1$ for nonzero integer $z$ by \eqref{hex}.
+At $z=0$ all loop values have the same parity, leaving just $0,h$.
+By minimality $V$ consists of precisely these nine rows.
+
+\subsection{Recovering the lattice of tables}
+
+For each $i$ orient the pair of projected edges missing $i$ so that
+the three selected rows $R_i$ sum to zero, possible by \eqref{hex}.
+Arrange the nine rows as a square table. Column $i$ consists of
+$g_i$ and the edges projecting to $R_i,-R_i$ in that order.
+All row and column sums equal $3c$, as is seen on $Z$ and $X$.
+In the lattice $\cL$ of integer tables with a common line sum $t$,
+the first row and first two entries of the second are free integer
+coordinates. The index of $V\Z^5$ is the determinant in these five
+coordinates in absolute value. In $(Z,X)$ its absolute value is
+$2^3|\det(R_1,R_2)|=6$, hence the index is $6/2=3$ since $|\det(Z,X)|=2$.
+The line-sum equations make $\cL$ saturated in $\Z^9$.
+
+Thus the image is the kernel of a nonzero character to $\Z/3\Z$.
+The all-ones table belongs to it, but no permutation table does,
+by the box condition. The three even permutations sum to the all-ones
+table, so their character values coincide, and likewise for the odd
+ones. Permutation tables generate $\cL$. A nonnegative table of
+positive line sum has a perfect matching in its support by Hall's
+condition, counting the mass in any subset of rows. Subtract a
+permutation repeatedly. Arbitrary tables reduce to this case by
+adding a multiple of the all-ones table.
+If both parities had the same value, the character would be a
+nonzero multiple of $t\bmod3$, making $c=t/3$ integral on the
+image. Hence up to sign its values on even and odd permutations
+are $1,-1$ respectively.
+
+In variables $(a,b,e,r,t)$ put $d'=-a+b+e+3r$. The first nine
+rows of \eqref{example} give exactly the tables
+\[
+ \begin{pmatrix}
+ a&b&t-a-b\\
+ e&d'&t-e-d'\\
+ t-a-e&t-b-d'&a+b+e+d'-t
+ \end{pmatrix}.
+\]
+A table of $\cL$ has this form precisely when $r=(a-b-e+d')/3$
+is integral. Thus the image is the kernel of the character
+$-a+b+e-d'\bmod3$, which has the required values on
+the six permutations. Thus the two maps are bases of the same
+lattice and differ by a unimodular change. The all-ones table
+determines $h_0$, and $t/3$ determines $c$. For the originally
+specified atom, the nine values are positive integers with sum
+$9ch=9$. They too give the all-ones table, so full rank recovers
+the same atom. Equation~\eqref{average} also shows that $c$ is
+strictly positive on the nonzero cone, since it is one ninth of
+the sum of the nine rows.
+
+\begin{proof}[Verification of the converse in Theorem~\ref{E}]
+A zero-one table with common sum one is a permutation, excluded by
+the character, and common sum two is excluded by complementation.
+This proves indecomposability, which persists on adjoining rows
+with positive capacities. To check test minors use coordinates
+$(a,b,e,d',t)$, of determinant three relative to the original ones.
+Expansion along $t/3$ cancels that factor. It remains to take
+four coordinates of a zero-line-sum table, using $(a,b,e,d')$.
+
+View the entries as edges of $K_{3,3}$. If four selected entries
+are independent, the other five edges form a spanning tree. A cycle
+would support a nonzero alternating filling vanishing on the selected
+entries. Solving at the leaves of the tree gives an integral solution
+for arbitrary integral selected values, so each nonzero determinant
+has absolute value one. The top left square gives one such choice.
+
+The last row of \eqref{example} is $(a+2b-e+d')/3$.
+For three independent old coordinates, extend them to a coordinate
+basis as above. The six unselected edges before extension form a
+tree plus one edge. The dual direction to the added coordinate
+is an alternating filling of their unique cycle. It is a difference
+of permutations, completing both matchings by the same edge in the
+four-cycle case. The last row on the six permutations takes values
+in $\{-1/3,1/3,2/3\}$, hence the resulting minor has absolute
+value at most one. Dependent triples give zero. Finally rows
+$1,2,3,4,10$ have determinant of absolute value one, proving
+saturation for ten rows.
+\end{proof}
+
+\appendix
+\section{Determinant estimates in two and three dimensions}\label{geom}
+
+We prove Proposition~\ref{short}. The one-dimensional estimate is
+immediate. For the basic inequalities scale so that $\la(B)=1$.
+Choose a positive definite $F$ of maximum determinant subject to
+$bFb^\top\le1$ for all rows $b$ of $B$. The semidefinite feasible
+set is compact by spanning and contains a positive scalar matrix.
+Put $T=F^{1/2}$. The rows of $BT$ have length at most one, and
+some of the unit rows, transposed, admit a decomposition
+\[
+                \sum_i c_i u_i u_i^\top=I,\qquad c_i>0 .
+\]
+Indeed separation otherwise gives a symmetric $S$ of positive trace
+with $u_i^\top S u_i\le0$ on every contact. Then $T(I+\epsilon S)T$
+is feasible with larger determinant for small positive $\epsilon$.
+By removing linear dependencies among the outer products, we can
+use at most $n(n+1)/2$ terms. The weights sum to $n$.
+
+\subsection{The plane}
+For $n=2$ Cauchy--Binet gives
+$1\le\D(BT)^2\sum_{i<j}c_ic_j\le(4/3)\D(BT)^2$.
+The lattice $T^{-1}\Z^2$ has minimum length at least one.
+A shortest vector $a$ extends to a basis $a,b$ with
+$0\le a\cdot b\le\|a\|^2/2$. Its area is at least $\sqrt3/2$.
+Multiplying gives $\D(B)\ge3/4$. At equality $a,b,a-b$ are unit
+vectors with $a\cdot b=1/2$. On each of these directions some signed
+row of $BT$ attains one, and must coincide with that vector.
+In lattice coordinates this gives the three pairs in \eqref{hex}.
+The determinant bounds against them give
+$|2x-y|,|2y-x|,|x+y|\le3/2$ for any other row $(x,y)$,
+precisely the hexagon claimed.
+
+\subsection{Contact determinants in space}
+We give the planar estimate used for the three-dimensional contacts.
+Write $[v,w]=\det(v,w)$. For at most five plane vectors with
+$|[v_i,v_j]|\le1$ and positive weights $p_i$,
+\begin{equation}\label{partition}
+ \sum_{i<j}p_ip_j[v_i,v_j]^2\le
+ \max\sum_{a<b}P_aP_b ,
+\end{equation}
+where the maximum uses partitions into three possibly empty classes
+with weight sums $P_a$.
+
+For a spanning family first scale up so the largest absolute determinant
+is one. A linear map of absolute determinant one sends a maximizing
+pair to the coordinate vectors. The remaining vectors belong to
+$[-1,1]^2$, so compactness yields a global maximizer. Parallel vectors can
+be replaced by the longer one up to sign, then merged by adding
+weights and using induction. A zero vector can likewise be replaced.
+With at most two directions the claim is immediate.
+For $m\ge3$ distinct directions the objective is strictly convex
+in each vector with all others fixed. Each vector is therefore a
+vertex of its feasible polygon and a vertex of the signed hull
+(the hull lies in that polygon). Each signed vertex $w$ consequently
+has exactly two partners $v$ with $[w,v]=1$. There must be at least
+two by the active constraints, and at most two as they lie on a
+supporting line. They are consecutive vertices.
+
+Order the $2m$ signed vertices $w_i$ cyclically counterclockwise,
+with $w_{i+m}=-w_i$. The supporting edges just obtained are distinct
+and in the same cyclic order as their normals. Thus the partners of
+$w_i$ are $w_{i+k},w_{i+k+1}$ for a fixed $1\le k\le m-2$.
+Since $[w,v]=1$ implies $[v,-w]=1$, the steps are invariant under
+$j\mapsto m-j$, so $m=2k+1$. For $m=3$ use singletons.
+
+For $m=5$ put $q_i=[w_i,w_{i+1}]$ and $d_i=1-q_i^2$,
+indexed modulo five, with the weights cyclically reordered.
+Nonadjacent pairs have absolute determinant one. The four-vector
+determinant identity gives $q_{i-1}q_{i+1}=1-q_i$.
+Thus $q_{i-1}^2+q_i^2+q_{i+1}^2\le1+(1-q_i)^2+q_i^2\le2$.
+Some adjacent pair has sum of squares at most one, since otherwise
+$q_{i-1}q_{i+1}>1-q_i^2$ for all $i$. Consequently
+\[
+             d_{i-1}+d_i+d_{i+1}\ge1,\qquad \sum_i d_i\ge2.
+\]
+There is a random pair $\{i,i+2\}$ whose inclusion probabilities
+are at most the $d_i$. Indeed the maximum fractional matching weight
+on the step-two cycle with capacities $d_i$ has dual
+$\min\sum d_i y_i$ subject to $y_i\ge0$, $y_i+y_{i+2}\ge1$.
+Cap $y_i$ at one. Its vertices are integral or constantly $1/2$,
+since any path component of tight edges among fractional variables
+allows an alternating perturbation. An integral cover contains
+three consecutive indices in the original order, as its complement
+has no pair at distance two. Thus the minimum is at least one.
+Duality and rescaling give the distribution. For a selected pair
+use classes $\{i,i+1\},\{i+2,i+3\},\{i+4\}$. The expected weight
+lost from all pairs is at most $\sum_i d_i p_i p_{i+1}$, proving
+\eqref{partition}.
+
+For $n=3$ take a largest contact weight $a=c_1\ge1/2$. Project
+the remaining at most five contacts onto $u_1^\perp$.
+Every projected determinant is bounded by $\D(BT)$. Cauchy--Binet
+for the projected identity and \eqref{partition} after scaling give
+$1\le\D(BT)^2\max\sum_{b<c}P_bP_c$. The total weight is $S=3-a$.
+For $a\ge3/4$ the sum is at most $S^2/3<2$.
+Otherwise one class contains at most one term, of total weight
+$x\le a\le S/3$, and the sum is at most
+$x(S-x)+(S-x)^2/4\le9/4-a^2\le2$.
+Thus $\D(BT)\ge1/\sqrt2$.
+
+\subsection{A lattice tetrahedron}
+Let a three-dimensional Euclidean lattice have minimum length at least
+one and covolume $V$. We show $V^2\ge1/2$ and, if $V^2<0.533$,
+find a basis $r_1,r_2,r_3$ such that, with $r_4=0$,
+\begin{equation}\label{tet}
+ e_{ij}=\|r_i-r_j\|^2-1\ge0,\qquad E=\sum_{i<j}e_{ij}<0.16.
+\end{equation}
+All finite decimals in the estimates are exact rationals.
+
+Take a shortest vector $a$ and a shortest vector $b$ independent
+of it. Write $A=\|a\|^2$, $B_0=\|b\|^2$, $u=a\cdot b$,
+orienting $b$ so $0\le u\le A/2$ by comparison with $b-a$.
+They generate their plane lattice. Otherwise reducing coefficients
+to $[-1/2,1/2]$ gives a nonzero point shorter than $b$ if independent
+of $a$, and shorter than $a$ otherwise. Complete to a basis $a,b,c$.
+By translation and sign choose the projection $p$ of $c$ in the
+triangle $0,a,b$. With height $h$, squared base area $\delta$ of
+the parallelogram, squared edge length $C$ and circumradius $R$,
+\[
+ \delta=AB_0-u^2,\quad h^2=V^2/\delta,\quad C=A+B_0-2u,\quad
+ R^2=AB_0C/(4\delta).
+\]
+If $v_i$ are the three vertices, $\theta_i$ the barycentric coordinates
+of $p$ and $o$ the circumcenter, the weighted mean of
+$\|p-v_i\|^2$ is $R^2-\|p-o\|^2$. Each $\|c-v_i\|^2\ge B_0$, so
+\[
+ V^2\ge\delta(B_0-R^2)
+   =B_0(3AB_0-A^2+2Au-4u^2)/4\ge B_0(3B_0-1)/4\ge1/2 .
+\]
+Applied to $T^{-1}\Z^3$ this proves $\D(B)\ge1/2$ for $\la(B)=1$.
+
+Now suppose $V^2<0.533$. Then $B_0<1.026$ and
+$2u(A-2u)<0.132$, so $u<0.08$ or $u>A/2-0.08$ by concavity.
+In the first case $h^2<0.537$. Write $p=xa+yb$ and let $s,t$
+be the distances of $x,y$ to the nearest integers. Rounding both
+coordinates gives
+\[
+ 0.463<1.026(s^2+t^2)+0.16st\le1.026(s^2+t^2)+0.04.
+\]
+Hence $s,t>0.4$ and $\|p-(a+b)/2\|^2<0.0222$.
+Use the basis $a,c,c-b$. Summing the squared distances from $c$
+to $0,a,b,a+b$ and the other two edges gives
+\[
+ E=4h^2+2(A+B_0)+4\|p-(a+b)/2\|^2-6<0.341 .
+\]
+
+In the second case $B_0\le C<1.186$ and $\delta\ge0.75$.
+We have $h^2+C/4+0.09^2 C<1$. For $C\le1.1$ bound the left side
+by $0.533/0.75+1.1/4+0.09^2\cdot1.186$. For $C>1.1$ use
+$u<0.476$ and the bound
+$0.533/(1-0.476^2)+1.186/4+0.09^2\cdot1.186$.
+It follows that every $\theta_i>0.09$. Otherwise write
+$p=\theta_i v_i+(1-\theta_i)q$ with $q$ on the opposite edge.
+Averaging squared distances from $c$ to the endpoints using the
+weights of $q$ on that edge gives at most
+$h^2+C/4+\theta_i^2 C<1$.
+
+Also $h^2+R^2<1.05$. Indeed the concave function
+\[
+ F(u)=1.05(AB_0-u^2)-AB_0(A+B_0-2u)/4-0.533
+\]
+is positive at both ends of $[0,A/2]$, since
+$F(0)\ge1.05-0.513-0.533$ and
+$F(A/2)\ge B_0(0.7875-B_0/4)-0.533>0$.
+Thus $\sum_i\theta_i(\|c-v_i\|^2-1)<0.05$.
+For $a,b,c$ this gives $E<0.05/0.09+2\cdot0.026+0.186<0.8$.
+
+In either case $E<0.84$. For $E>0$ the Gram matrix of the three
+basis vectors is a convex combination with weights $e_{ij}/E$ of
+six matrices, each obtained by assigning the entire excess to
+one edge. This follows by polarization. By relabeling vertices,
+a unimodular basis change, each such matrix has diagonal one and
+off-diagonal entries $(1-E)/2,1/2,1/2$. They are positive definite
+with determinant $(1+E)(1-E/2)/2$. Concavity of log determinant gives
+\[
+             0.533>V^2\ge 1/2+E(1-E)/4 .
+\]
+For $0.16\le E\le0.84$ the right side is at least $0.5336$.
+This proves \eqref{tet}.
+
+\subsection{Using both lattice conditions}
+Suppose $m=\D(B)<0.604$ under the two hypotheses of the last
+assertion of Proposition~\ref{short}. Use the maximizing ellipsoid
+without rescaling $B$. The contact argument gives $mt\ge1/\sqrt2$
+for $t=|\det T|$. Thus $t>1.17$. The lattice
+$\cL=t^{-1}\Z^{1\times3}T$ has covolume $V=t^{-2}\le2m^2<0.73$
+and $V^2<0.533$. Let $\mathcal A$ consist of the rows of $BT$ and
+their negatives, viewed as vectors. Every nonzero $r\in\cL$ admits
+$a,b\in\mathcal A$ with $r\cdot(a\times b)\ge1$.
+Indeed for a primitive integer row $f$, taking a lattice basis $Z$
+of its kernel gives $\D(BZ)=\max_{j,k}|\det(f,B_j,B_k)|$
+by unimodular completion. The same lower bound holds for multiples,
+and the determinant factor of $T$ cancels $t^{-1}$.
+Hence the minimum length is at least one. For each nonzero
+$u\in\cL^*=tT^{-1}\Z^3$ some $q\in\mathcal A$ satisfies
+$u\cdot q\ge t$ by $\la(B)\ge1$.
+
+Use \eqref{tet} and write $r_{ij}=r_i-r_j$. Take the dual basis
+$u_1,u_2,u_3$ and $u_4=-\sum_{i=1}^3u_i$. Let $G$ be the Gram
+matrix of the centered vertices $r_i-\bar r$, $H$ that of $u_i$,
+and $P=I-\one\one^\top/4$. With $R,U$ the matrices of centered
+vertices and dual vectors as rows, $UR^\top=P$ and $PU=U$.
+Full column rank of $U$ gives $R^\top U=I$. Hence $HG=P$, $HR=U$
+and both Gram matrices vanish on constants. For $x\perp\one$,
+\[
+ x^\top Gx=\tfrac12\|x\|^2-\sum_{i<j}e_{ij}x_ix_j,\qquad
+ \left|\sum_{i<j}e_{ij}x_ix_j\right|\le E\|x\|^2/2.
+\]
+Thus $\|H\|\le2/(1-E)$ and $\|H-2P\|\le2E/(1-E)$.
+Since each projected coordinate vector has squared norm $3/4$,
+the weights $w_{ij}=-H_{ij}$ for $i\ne j$ satisfy
+$|w_{ij}-1/2|\le(3/4)2E/(1-E)<0.286$.
+In particular all are positive. The duality identities give
+\[
+ u_i=\sum_{j\ne i}w_{ij}r_{ij},\qquad
+ \sum_{i<j} w_{ij}\|r_{ij}\|^2=\tr(HG)=3.
+\]
+Using $\tr G=(6+E)/4$ and Cauchy--Schwarz on its three positive
+eigenvalues gives
+\[
+ E_w=\sum_{i<j}w_{ij}e_{ij}
+   =3-\tfrac12\tr H\le3-18/(6+E)<0.08.
+\]
+
+Choose $q_i\in\mathcal A$ with $u_i\cdot q_i\ge t$ and set
+$q_{ij}=q_i-q_j$. In the remaining sums take $i<j$ unless only
+one index occurs. Then
+\[
+ S=\sum w_{ij}r_{ij}\cdot q_{ij}=\sum_i u_i\cdot q_i
+   \ge4t>4.68,\qquad
+ \sum w_{ij}\|q_{ij}\|^2\le\|H\|\sum_i\|q_i\|^2<9.524 .
+\]
+Consequently $\sum w_{ij}\|q_{ij}-1.5r_{ij}\|^2
+<9.524-3\cdot4.68+6.75=2.234$.
+Choose $s_{ij}=a\times b$ as above for $r_{ij}$. Then
+\[
+ \|r_{ij}-s_{ij}\|^2\le e_{ij},\quad
+ (r_{ij}-s_{ij})\cdot r_{ij}\le e_{ij},\quad
+ s_{ij}\cdot q_{ij}\le2mt .
+\]
+Split $r_{ij}=s_{ij}+(r_{ij}-s_{ij})$ in $S$, and split $q_{ij}$
+about $1.5r_{ij}$ in the second term. Since $\sum w_{ij}=3-E_w$,
+Cauchy--Schwarz gives
+\[
+ \begin{aligned}
+ 4t\le S&\le6mt+(1.5-2mt)E_w+\sqrt{2.234E_w}\\
+ &<3.624t+0.086\cdot0.08+\sqrt{2.234\cdot0.08}<3.624t+0.43.
+ \end{aligned}
+\]
+Here $1.5-2mt\le1.5-\sqrt2$. This contradicts
+$0.376t>0.376\cdot1.17>0.43$, completing Proposition~\ref{short}.
+
+\section*{Research disclosure}
+AI tools assisted with the derivation, internal checks, literature
+search and writing. The example checker is supplementary. The proofs
+above do not require a computational classification. This preprint
+has not undergone external peer review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{HKW}
+M.~Henk, S.~Kuhlmann and R.~Weismantel,
+\emph{On lattice width of lattice-free polyhedra and height of Hilbert bases},
+\href{https://doi.org/10.1137/21M145416X}{SIAM J. Discrete Math. \textbf{36} (2022), no.~3}.
+Page references are to \href{https://arxiv.org/abs/2110.02893v1}{arXiv:2110.02893v1}.
+
+\bibitem{KX}
+S.~Kuhlmann and L.~Xu, \emph{Sharp proximity bounds for integer programs with few rows},
+\href{https://arxiv.org/abs/2611.14052}{arXiv:2611.14052} (2026).
+
+\bibitem{P}
+Puniru, \emph{The weak Hilbert basis conjecture in dimensions three and four},
+\href{https://github.com/Puniru01/weak-hilbert-basis-3d-4d/tree/v1.0}{research preprint, version 1.0} (2026).
+\end{thebibliography}
+\end{document}
