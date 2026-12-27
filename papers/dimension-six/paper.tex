@@ -1,0 +1,438 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=30mm,top=29mm,bottom=30mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{17,59,99}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Puniru}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\Delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\author{Puniru}
+\date{27 December 2026 \quad\textperiodcentered\quad Version 1.0}
+\hypersetup{pdftitle={A finite reduction for the weak Hilbert basis conjecture in dimension six}}
+\title{A finite reduction for the weak Hilbert basis\\conjecture in dimension six}
+\newcommand{\supplement}{\href{https://github.com/Puniru01/weak-hilbert-basis-higher-dimensions/tree/v1.1/papers/dimension-six/proofs}{technical supplement}}
+\begin{document}
+\maketitle
+\begin{abstract}
+If the weak Hilbert basis conjecture fails in dimension six, it fails
+for a system of at most 38 inequalities with the last coordinate
+vector as atom. One can take the last column in the interval
+$[1,1999]$ and bound the other entries in absolute value by 1002.
+The reduction uses a parity argument for pairs of constraints,
+a lattice basis adapted to the testing row, and a bound on the
+largest row value at a selected atom. This leaves a finite problem.
+We have not enumerated the resulting systems.
+\end{abstract}
+
+\section{A bounded witness}
+For an integer matrix $U$ with $d$ columns and rank $d$, write $u_i$
+for its rows. An atom is a nonzero integer point of $Ux\ge0$ that
+cannot be written as a sum of two nonzero integer points of this cone.
+Equivalently
+\begin{equation}\label{box}
+ \{z\in\Z^d:0\le Uz\le Uh\}=\{0,h\}.
+\end{equation}
+Write $\D(B)$ for the largest absolute minor using all columns of $B$.
+For a real row $c$ put
+\[
+ M_U(c)=\max_{|I|=d-1}\left|\det\binom{c}{U_I}\right|.
+\]
+We consider the assertion $|ch|\le M_U(c)$ for every atom and test.
+
+\begin{theorem}\label{main}
+In dimension six the assertion fails for some matrix if and only if
+it fails with $h=e_6$ and an integer matrix $U$ of rank six satisfying
+\begin{equation}\label{finite}
+ 6\le m\le38,\qquad
+ 1\le U_{i6}\le1999,\qquad |U_{ij}|\le1002\quad(1\le j\le5),
+\end{equation}
+where $m$ is the number of rows. The test in this finite problem can
+be required to satisfy $c_6=1$, $|c_j|\le 1/2$ for $j\le5$ and
+$M_U(c)<1$.
+\end{theorem}
+
+The quantifier over matrices matters. Henk, Kuhlmann and Weismantel
+\cite[Theorem~1.1 and p.~12]{HKW} record strong cases including
+$m\le d+1$ and formulate the weak conjecture for integral tests
+nonnegative on the cone, with upper bound $\max(\D(U),M_U(c))$.
+For the full matrix class in fixed dimension that conjecture implies
+our formulation. Orient an integer test so $ch\ge0$, append it as
+an inequality, and test by $kc$ for positive integers $k$.
+The atom remains indecomposable in the smaller cone. Divide by $k$
+and pass to the limit. The repeated test rows contribute zero.
+Homogeneity and continuity give real tests. This operation can change
+the row count. We impose \eqref{finite} on the arbitrary-test formulation.
+The counterexample of Kuhlmann and Xu \cite[Appendix A]{KX} concerns
+the stronger conformal representation.
+
+We use the five-dimensional inequality of \cite{H5}. The long
+estimates for the capacity bound are included in the \supplement{}
+in Chinese. The files identified in Section~\ref{cap} are part of
+the proof. We first separate two reductions that do not require
+the numerical cutoff.
+
+\section{Selecting the atom and bounding the number of rows}
+Suppose the assertion fails. Minimize the number of rows among all
+violations in dimension six. Orient a violating test to have positive
+value, and perturb it to be nonzero on every nonzero integer vector.
+Strict violation persists on an open set and the excluded hyperplanes
+are countable. Choose an atom maximizing this new test and rescale to
+\[
+                    ch=1>M_U(c)=M.
+\]
+The set of atoms is finite by Gordan's lemma, since full column rank
+makes the rational cone pointed. The maximizer is unique. This
+selection can change the atom as well as the test.
+
+Zero rows are redundant. If a nonzero row annihilates $h$, restrict
+to its saturated kernel lattice. The restricted matrix has rank
+five and the image of $h$ remains an atom. In an adapted unimodular
+basis every restricted test determinant multiplied by the gcd of
+the deleted row is a full test determinant up to sign. This contradicts
+\cite[Theorem~1]{H5}. Thus the capacities $d_i=u_i h$ are positive.
+
+\begin{lemma}\label{rows}
+For any $d$, condition \eqref{box} can be preserved using at most
+$2^{d-1}+d$ of the rows.
+\end{lemma}
+\begin{proof}
+Take an inclusion-minimal subsystem preserving the box. It still has
+full rank since an integer kernel direction would give infinitely
+many points. Write its paired constraints as
+\[
+              -a_i<u_i z<d_i+a_i,\qquad a_i=1 .
+\]
+In row order increase each integer $a_i$ to the first value at
+which some integer $z_i\notin\{0,h\}$ lies on that pair of boundaries
+and strictly satisfies all other pairs. Here lying on a pair means
+lying on one of its two boundary hyperplanes. Such a value exists by
+minimality, and may be the initial value. The strict box still has
+only the two endpoints. Each witness and its complement $h-z_i$
+remain strict on the other pairs.
+
+Classify the witnesses modulo two and modulo the class of $h$.
+There are $2^{d-1}$ classes since $h$ is primitive by \eqref{box}.
+Within one class orient the witnesses by complementation to have
+the same parity. Two distinct rows have different witnesses, and
+their integral midpoint satisfies every pair strictly. It is zero
+or $h$. Three witnesses in a class would have two equal midpoints,
+which is impossible.
+
+In a double class with indices $i<j$ complement both if necessary
+to obtain witnesses $z,-z$. For $k>j$ both witnesses satisfied the
+original $k$th constraint pair when selected, so $u_k z=0$.
+But $u_jz\ne0$ by the boundary condition. Order the double classes
+by their second indices. The matrix pairing those second rows with
+the corresponding vectors $z$ is triangular with nonzero diagonal.
+There are at most $d$ double classes.
+\end{proof}
+Deleting rows cannot increase $M$. Minimality therefore gives $m\le38$.
+
+\section{Coordinates independent of the capacity bound}\label{coords}
+Use $h$ as the last column of a unimodular basis and write
+\[
+ U=(A,D_*),\qquad D_*=Uh,\qquad c=(e,1),\qquad B=A-D_*e .
+\]
+Then $\D(B)=M<1$ and $B$ has rank five, since its columns come from
+the injective map $U$ on the kernel of $c$. For every rank-$l$
+integer matrix $Z$ of size $5$ by $l$, $1\le l\le4$,
+\begin{equation}\label{sub}
+                         \D(BZ)\ge1 .
+\end{equation}
+Indeed $(AZ,D_*)$ has full column rank. The last coordinate vector
+remains an atom since its box lifts injectively into \eqref{box}.
+Use the lower-dimensional inequality with test $(eZ,1)$.
+
+Choose $P$ so that all rows of $BP$ have Euclidean norm at most one
+and a subset of the unit rows gives a positive weighted decomposition
+of the identity by their outer products. Such a choice follows by maximizing
+the determinant of the ellipsoid matrix as in \cite[Appendix A]{H5}.
+For these contact rows in dimension $n=5$ the largest absolute
+determinant is at least $J_5=\sqrt{375}/49$. Here are the constants.
+In dimension three the bound $J_3=1/\sqrt2$ is proved in
+\cite[Appendix A.2]{H5}. Reduce the decomposition in dimension $n$
+to at most $n(n+1)/2$ terms by linear dependence. The sum of weights
+is $n$, so some unit row has weight $a\ge2/(n+1)$. Project the other
+rows orthogonally off it. The projected rows $v_i$ with their original
+weights $w_i$ still decompose the identity on the complement.
+Renormalizing them by a contact transformation $T$ there gives
+\[
+ (n-1)|\det T|^{2/(n-1)}
+ \le\operatorname{tr}(T^\top T)=\sum_i w_i\|v_i T\|^2\le n-a .
+\]
+Restore the selected unit row to a projected determinant. This gives
+$J_n^2\ge J_{n-1}^2((n+1)/(n+2))^{n-1}$ for $n=4,5$, as required.
+See B16 for the general recurrence.
+
+The lattice $P^{-1}\Z^5$ has covolume
+$V=1/|\det P|\le M/J_5<2.531$. By \eqref{sub} and the row norm
+bound every parallelepiped on $l\le4$ independent lattice vectors
+has $l$-volume at least one. Choose successively a shortest vector
+in the orthogonal projection off the previous choices. Each shortest
+vector is primitive in its projected lattice, so these choices lift
+to a basis. The projected covolume is $V$ divided by the volume already
+selected, hence at most $V$. The classical Hermite constants
+\cite{Hermite} bound the squared Gram--Schmidt lengths by
+\[
+ 8^{1/5}V^{2/5}<2.21,\quad
+ \sqrt{2V}<2.26,\quad 2^{1/3}V^{2/3}<2.35,\quad
+ 2V/\sqrt3<2.93,\quad V^2<6.407 .
+\]
+The last estimate also follows from $V^2<2401/375$.
+Reduce each lift against preceding basis vectors in reverse order.
+Its squared length is bounded by its own squared orthogonal length
+plus one quarter of the sum of earlier bounds, hence is below nine.
+Returning through $P$ gives a unimodular change in the first five
+coordinates making every entry of $B$ smaller than three in absolute
+value. An integer shear along $h$ puts $|e_j|\le1/2$ without changing
+$B$. We have proved
+\begin{equation}\label{size}
+                  |U_{ij}|<3+d_i/2\qquad(j\le5).
+\end{equation}
+
+\section{Excluding capacity at least 2000}\label{cap}
+We give the proof using the intermediate estimates of the \supplement{}.
+In particular F50 gives the full case analysis with the constants
+used here. Earlier cutoffs in the auxiliary lemmas are superseded by
+the parameter checks there. All terminating decimals in inequalities
+stand for exact rationals.
+
+\subsection{A deleted constraint}
+Let $g$ maximize $D=gh$ and suppose $D\ge2000$. Call the other
+rows old and write their matrix as $U'$. It has rank six. Indeed
+if deletion lowered rank, use a primitive kernel generator as the
+last basis column, writing $U'=(A',0)$, $g=(g',b)$,
+$c=(c',\gamma)$ and $h=(h',t_0)^\top$ with $b>0$.
+Here $h'\ne0$ since the old capacities are positive. The last unit
+vector gives $b>D$ by \eqref{box}. Decompose $h'$ into $l$ atoms
+for $A'$. The $g'$-residues modulo $b$ of the nonempty proper prefixes
+are distinct and outside $[0,D]$, or a proper segment lifts into the
+box. Hence $l\le b-D$. Expansion gives $|\gamma|\D(A')\le M$
+and $M_{A'}(bc'-\gamma g')\le M$. Summing the five-dimensional bound
+on the atoms gives $b-D\le b-\gamma D\le lM<b-D$, impossible.
+
+By minimality of the row count the old box contains a new integer
+point. Complementing if needed, take $v$ in this box minimizing the
+positive gap $a=-gv$. Put $\alpha=cv$, $w=h-v$. Any nonzero atom
+in a decomposition of $w$ lies in the old box, cannot be $h$,
+and has $g$-value at least $D+a$. Thus $w$ itself is an atom and
+$\alpha>0$. The pair $v,w$ extends to a lattice basis. Otherwise
+a nonzero lattice point in its half-open fundamental parallelogram
+would be in the old box with $g$-value strictly between $-a$ and
+$D+a$, contradicting minimality or \eqref{box}.
+
+Eliminating $c,g$ on $v,w$ leaves four free coordinates and pivot
+determinant $a+D\alpha$. A06, Section 1, and A07, Sections 3--4,
+give the two-phase rounding obstruction. F46, Sections 1--3, applies
+the shortest projection estimate to this obstruction, giving
+\[
+ a+D\alpha\le\sqrt{864/125}\,M<2.630,\qquad
+ a\in\{1,2\},\qquad 0<\alpha<0.000815 .
+\]
+For an old row put $p_j=u_jv$, $q_j=d_j-p_j$ and let
+$J=\{j\text{ old}:d_j\le94\}$. F49, Section 1, permits
+$p_j\le2$ on $J$, with at most one row taking two at each of
+capacities two and three. Among these choices minimize the number
+taking two on $J$, then maximize $\alpha$. The same result gives
+$p_j\le10$ on all old rows and $p_j\le9$ for $d_j\le D/2$.
+
+\subsection{Two pivot choices}
+The point $h+v$ belongs to the cone and has test $1+\alpha>1$, so
+it decomposes. By F23, Section 1, choose a proper decomposition
+$h+v=x+y$ with
+\[
+ t=cx/(1+\alpha),\qquad
+ E=\max_j|u_jx-t u_j(h+v)|<4.4 .
+\]
+Write $E_J$ for the restricted maximum. Each summand must exceed
+some old capacity, since its main row value lies in $[0,D-a]$ and
+\eqref{box} excludes either summand being $h$ (the other would be $v$).
+
+We record the precise input from F50, Sections 1--3, with the pivot
+rules of F43, Section 2. For an excess $e_j=u_jx-d_j>0$, or the
+analogous excess of $y$, the only types are
+\[
+\begin{array}{c|ccc}
+ &p_j&e_j&d_j\\\hline
+ \mathrm A&1&1&\ge2\\
+ \mathrm B&2&2&\ge3\\
+ \mathrm C&2&1&\ge2
+\end{array}
+\]
+The exclusion of a zero on the opposite side when $p_j=d_j$ uses
+F40 and F42 with the short-edge estimates in F26 and F27.
+Initially $t,1-t>0.12$. Thus a violation gives
+$0.12d_j<3.4+0.88p_j$. Using $p_j\le10$, then nine, gives
+$d_j<94.334$, hence $j\in J$. Using two gives $d_j\le42$.
+
+Choose a violating row $f$ on the $x$ side and $l$ on the $y$ side.
+In case I both sides have type A or B. Choose on each side the
+minimum $q_j/e_j$ among these two types. In case II orient so the
+$x$ side has only type C. Minimize capacity there and $q_j/e_j$
+over all violations on the other side, favoring A or B in ties.
+Set
+\[
+ \begin{gathered}
+ N=fh,\quad L=lh,\quad P=fv,\quad Q=lv,\quad
+ \mu=fx-N,\quad \nu=ly-L,\\
+ A=N-P+\mu,\qquad B=L-Q+\nu,\qquad
+ Z=(x-v,\ y-v,\ v).
+ \end{gathered}
+\]
+Let $K$ be the negative determinant of the rows $c,f,l$ on $Z$.
+Direct expansion gives
+\begin{align*}
+ K_0&=(PB+\mu Q)t+(QA+\nu P)(1-t),\\
+ K&=(1+\alpha)K_0-\alpha\big((N+\mu)(L+\nu)-(P-\mu)(Q-\nu)\big).
+\end{align*}
+
+We describe where changes of decomposition enter. For $K>0$ match
+the values of $c,f,l$ on an integer point $\xi$ by the unique
+$\eta\in Z\R^3$. The error $U(\xi-\eta)$ depends only on the free
+quotient of $G=\Z^6/Z\Z^3$. Denote its matrix by $C$. In case I
+call an element short if its error has maximum norm below $0.932$.
+In case II require norm below one and impose the same bound also on
+the rows $C_j-\epsilon C_g$ for $j\in J$. Use $\epsilon=0.096$
+except when both pivots have type C, $\min(N,L)=2$ and
+$m'=N+L-4$ lies in $[1,5]$. Then use
+\begin{equation}\label{shift}
+                \epsilon=(94+3.5m')/(1998-8.5m').
+\end{equation}
+
+Write $\eta=Z(r,s,\tau)^\top$. Choose $\xi$ with $r,s,\tau\in[0,1)$,
+allowing simultaneous complementation by $h-\xi$ as in F43, Section 2.
+F50, Section 3, excludes short nonzero classes whose chosen
+representative lies inside the old box. At the main-row endpoint, the possible increase
+on a small row is controlled in the two cases by
+\[
+ \frac{94+4.4/0.12}{1998-4.4/0.12}<0.068,\qquad
+ \frac{94+7/0.089}{1998-17/0.089}<0.096
+\]
+respectively, with the sharper estimate \eqref{shift} for the five
+exceptional pairs of capacities. This preserves the choice on $J$.
+The endpoint would either improve $\alpha$ or reduce the number of
+twos. For failures on old rows, F50, Section 2, uses the new summands
+$h-\xi,v+\xi$ in the appropriate orientation. At most one change
+of case I and one of case II are needed. At every pivot selection
+the bounds are
+\[
+ E<17,\quad E_J<7,\quad N,L\le42,\quad
+ \min(t,1-t)>0.089 .
+\]
+Case I is used only initially. In case II with both pivots of type C
+we also have
+\begin{equation}\label{extra}
+ t>0.184,\quad L=2\ \Longrightarrow\ 1-t>0.099,\quad
+ (N,L)=(3,2)\ \Longrightarrow\ 1-t>0.184 .
+\end{equation}
+
+\subsection{The final comparison}
+A map on the short classes is locally additive if it respects addition
+whenever both inputs and their sum are short. F48, Section 5, with
+F50, Section 4, gives at the last selection a locally additive map
+to a finite abelian group of order $k$ taking zero only at zero.
+Here $k=\mu\nu$ in case I. In case II, $k=1$ for $l$ of type A
+and $k=2$ otherwise. The parity argument uses the retained original
+rows even when the shifted rows impose further restrictions.
+
+If the torsion order of $G$ is $I$, expansion in a saturated basis
+gives $K\D(C)\le IM$. The local map is injective on the torsion
+subgroup, and passing to the free quotient reduces the target order
+to $k/I$. The three-dimensional estimate of A19 and F20, Section 1,
+gives $0.932^3 K\le2kM$ in case I. For case II, F49, Section 3, gives
+\begin{equation}\label{psi}
+ K\le2kM\psi(\epsilon),\qquad
+ \psi(s)=\sqrt{(1+s/\sqrt3)^3(1+\sqrt3 s)}
+ \le(1+\sqrt3 s/2)^2 .
+\end{equation}
+To see the cost of translation, retain copies of the original rows
+before shifting. In the exterior product of the three weighted
+columns, every term with at least two translated parts vanishes
+since those parts are collinear. Giving weight $3(1-u)$ to the main row and scaling
+the other weights by $u$ yields the squared factor
+$u^{-3}+\epsilon^2/(u^2(1-u))$ by Cauchy--Schwarz. Take
+$u=(1+\epsilon/\sqrt3)^{-1}$.
+
+The following lower bounds also verify $K>0$ at every preceding use.
+In case I set $a_1=(N+\mu)/\mu$, $a_2=(L+\nu)/\nu$.
+Both lie in $[2.5,43]$. Then
+\[
+ K/(\mu\nu)=(1+\alpha)(a_1(1-t)+a_2 t)-\alpha a_1a_2 .
+\]
+Both partial derivatives are positive since $t,1-t>0.12>43\alpha$.
+Thus $0.932^3K/(\mu\nu)\ge0.932^3(2.5-3.75\alpha)>2.02$.
+
+In case II, $\psi(0.096)<1.174$. For $l$ of type A or B, respectively,
+$K_0\ge3$ or $K_0\ge6$. Since $K_0\ge\min(N,L)$,
+$K\ge(1-88\alpha)K_0>0.928K_0$, enough in both cases.
+For two pivots of type C,
+$K_0=2Lt+2N(1-t)$ and $K>0.964K_0$.
+If $N,L\ge3$ then $K_0\ge6$.
+If $\min(N,L)=2$ and $N+L\ge10$, then $K_0>5.068$.
+The pair $(2,2)$ violates uniqueness on $J$.
+For the remaining cases \eqref{extra} gives $K_0>4.368,4.396,4.534$
+for $m'=1,2,3$ respectively, with the last bound also valid for
+four and five. Subtracting $0.000815(3(m'+3)-1)$ and using
+\eqref{shift} and \eqref{psi} gives
+\[
+\begin{array}{c|cc}
+m'&\text{lower bound for }K&\text{upper bound for }4\psi(\epsilon)\\\hline
+1&4.359&4.347\\
+2&4.384&4.362\\
+3,4,5&4.515&4.405
+\end{array}
+\]
+All cases contradict the local bound. This proves $D<2000$.
+
+\section{The remaining decision problem}
+By integrality \eqref{size} now gives $|U_{ij}|\le1002$ for $j\le5$.
+Together with Lemma~\ref{rows} this proves Theorem~\ref{main}, since
+the converse is immediate. To decide the bounded problem, enumerate
+the integer matrices in \eqref{finite} and retain those of rank six.
+For any invertible row basis $B_0$, enumerate the integer right sides
+between zero and $B_0e_6$, solve by $B_0^{-1}$ and check integrality
+and all rows. This decides \eqref{box}. For surviving matrices minimize
+a variable $s\ge0$ subject to $c_6=1$, $|c_j|\le1/2$ for $j\le5$
+and both signs of every test determinant bounded above by $s$.
+This is rational linear programming, and a violation is equivalent
+to an optimum below one. The bounds concern existence of a selected
+witness and do not imply a practical enumeration.
+\section*{Research disclosure}
+AI tools assisted with the derivation, literature comparisons,
+internal checks and writing. This preprint has not undergone external
+peer review or formal verification.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{HKW}
+M.~Henk, S.~Kuhlmann and R.~Weismantel,
+\emph{On lattice width of lattice-free polyhedra and height of Hilbert bases},
+\href{https://doi.org/10.1137/21M145416X}{SIAM J. Discrete Math. \textbf{36} (2022), no.~3}.
+Page references are to \href{https://arxiv.org/abs/2110.02893}{arXiv:2110.02893}.
+\bibitem{KX}
+S.~Kuhlmann and L.~Xu, \emph{Sharp proximity bounds for integer programs with few rows},
+\href{https://arxiv.org/abs/2611.14052}{arXiv:2611.14052} (2026).
+\bibitem{H5}
+Puniru, \emph{The weak Hilbert basis conjecture in dimension five},
+\href{https://github.com/Puniru01/weak-hilbert-basis-higher-dimensions/tree/v1.0/papers/dimension-five}{preprint, version 1.0} (2026).
+\bibitem{Hermite}
+E.~W. Weisstein, \href{https://mathworld.wolfram.com/HermiteConstants.html}{Hermite constants},
+MathWorld. See also P.~M. Gruber and C.~G. Lekkerkerker,
+\emph{Geometry of Numbers}, second edition, 1987, p.~518.
+\end{thebibliography}
+\end{document}
